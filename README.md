@@ -28,3 +28,14 @@ The SPI module consists of five main registers: **SPI Control Register 1 (SPICR1
 
 <img width="770" height="122" alt="image" src="https://github.com/user-attachments/assets/79ab6538-6c13-4004-9b55-7b0b5508cc1a" />
 
+<img width="722" height="187" alt="image" src="https://github.com/user-attachments/assets/136d3252-67d1-4f1d-aca0-b6e327e1507d" />
+
+<img width="711" height="227" alt="image" src="https://github.com/user-attachments/assets/5c4fe8bc-fa44-4f82-bff2-bbc66d211b63" />
+
+<img width="720" height="237" alt="image" src="https://github.com/user-attachments/assets/aa90e519-eba2-418f-9078-81923b70d863" />
+
+<img width="742" height="182" alt="image" src="https://github.com/user-attachments/assets/f040dce3-96bf-4acf-a6ee-9f8b4a61879b" />
+
+
+        
+
