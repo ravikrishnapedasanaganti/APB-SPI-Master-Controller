@@ -18,9 +18,7 @@ SPI Protocol Introduction
 SPI (Serial Peripheral Interface) is a synchronous, full-duplex serial communication protocol commonly used for communication between a master controller and peripheral devices such as sensors, memory devices, ADCs, DACs, and displays. Communication uses four main signals — MOSI (Master Out Slave In), MISO (Master In Slave Out), SCK (Serial Clock), and SS (Slave Select). The master controls the clock and selects the required slave using the SS signal, while data is transferred serially through the MOSI and MISO lines. SPI supports different clock configuration
 
 
-
 <img width="826" height="742" alt="image" src="https://github.com/user-attachments/assets/d6836ac0-d2fc-4f58-8156-32ce8be0de1b" />
-
 
 
 
