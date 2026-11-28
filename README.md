@@ -38,8 +38,6 @@ SPI supports different clock configurations using **Clock Polarity (CPOL)** and 
 
 ### SPI Architecture
 
-![SPI Architecture](https://private-user-images.githubusercontent.com/214780664/722153363-d6836ac0-d2fc-4f58-8156-32ce8be0de1b.png)
-
 ---
 
 ## 3. SPI Register Description
