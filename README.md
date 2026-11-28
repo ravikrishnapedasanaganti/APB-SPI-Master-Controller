@@ -23,16 +23,6 @@ SPI (Serial Peripheral Interface) is a synchronous, full-duplex serial communica
 
 
 
- Detailed Signal Description
-
-MOSI (Master Out, Slave In):** Used to transmit data from the SPI module when configured as a Master and to receive data when configured as a Slave.
-
-MISO (Master In, Slave Out):** Used to transmit data from the SPI module when configured as a Slave and to receive data when configured as a Master.
-
-SS (Slave Select):** Used by the SPI Master to output the select signal to the peripheral involved in the data transfer. When configured as a Slave, this signal is used as an input to receive the Slave Select signal.
-
-SCK (Serial Clock):** Used by the SPI Master to output the clock that controls data transfer. When configured as a Slave, it is used to receive the clock from the Master.
-
 
 The SPI module consists of five main registers: **SPI Control Register 1 (SPICR1), SPI Control Register 2 (SPICR2), SPI Baud Rate Register (SPIBR), SPI Status Register (SPISR), and SPI Data Register (SPIDR)**. SPICR1 controls the basic SPI operation, including enabling the SPI module, selecting Master or Slave mode, configuring clock polarity and phase, enabling interrupts, selecting Slave Select output, and choosing the data transmission order (MSB-first or LSB-first). SPICR2 provides additional control functions, such as enabling mode fault detection, controlling bidirectional data transmission, and managing SPI operation during wait mode. The SPI Baud Rate Register (SPIBR) determines the SPI communication speed by selecting the baud rate prescaler and divider values based on the bus clock frequency. The SPI Status Register (SPISR) indicates the current SPI operating status using three important flags: SPIF indicates that data reception is complete, SPTEF indicates that the transmit data register is empty and ready for new data, and MODF indicates that a mode fault has occurred. Finally, the SPI Data Register (SPIDR) is used for both transmitting and receiving 8-bit data. Writing data into SPIDR starts or queues transmission, while reading it retrieves the received data. Together, these registers control SPI configuration, communication speed, data transfer, and status monitoring.
 
