@@ -20,6 +20,9 @@ SPI (Serial Peripheral Interface) is a synchronous, full-duplex serial communica
 
 
 <img width="826" height="742" alt="image" src="https://github.com/user-attachments/assets/d6836ac0-d2fc-4f58-8156-32ce8be0de1b" />
+
+
+
  Detailed Signal Description
 
 MOSI (Master Out, Slave In):** Used to transmit data from the SPI module when configured as a Master and to receive data when configured as a Slave.
@@ -31,9 +34,7 @@ SS (Slave Select):** Used by the SPI Master to output the select signal to the p
 SCK (Serial Clock):** Used by the SPI Master to output the clock that controls data transfer. When configured as a Slave, it is used to receive the clock from the Master.
 
 
-
-<img width="1092" height="480" alt="image" src="https://github.com/user-attachments/assets/217f4b79-85d2-4245-a9fd-67426a389548" />
-The **SPI Control Register (SPCR)** consists of 8 bits that control the operation and configuration of the SPI module. SPIE enables or disables SPI interrupts when the SPIF (SPI Transfer Complete Flag) or MODF (Mode Fault Flag) is set. SPE enables or disables the SPI module and assigns the port pins to SPI functions. SPTIE enables transmit interrupts when the SPTEF (SPI Transmit Empty Flag) is set. MSTR selects the operating mode, where 1 represents Master mode and 0 represents Slave mode. CPOL controls the clock polarity, where 1 means the SCK clock remains HIGH during idle state and 0 means it remains LOW. CPHA determines the clock edge at which data is sampled, where 1 selects even-numbered edges and 0 selects odd-numbered edges. SSOE enables the Slave Select output function in Master mode when MODFEN is enabled. Finally, LSBFE controls the data transmission order, where 1 transmits the Least Significant Bit (LSB) first and 0 transmits the Most Significant Bit (MSB) first.
+The SPI module consists of five main registers: **SPI Control Register 1 (SPICR1), SPI Control Register 2 (SPICR2), SPI Baud Rate Register (SPIBR), SPI Status Register (SPISR), and SPI Data Register (SPIDR)**. SPICR1 controls the basic SPI operation, including enabling the SPI module, selecting Master or Slave mode, configuring clock polarity and phase, enabling interrupts, selecting Slave Select output, and choosing the data transmission order (MSB-first or LSB-first). SPICR2 provides additional control functions, such as enabling mode fault detection, controlling bidirectional data transmission, and managing SPI operation during wait mode. The SPI Baud Rate Register (SPIBR) determines the SPI communication speed by selecting the baud rate prescaler and divider values based on the bus clock frequency. The SPI Status Register (SPISR) indicates the current SPI operating status using three important flags: SPIF indicates that data reception is complete, SPTEF indicates that the transmit data register is empty and ready for new data, and MODF indicates that a mode fault has occurred. Finally, the SPI Data Register (SPIDR) is used for both transmitting and receiving 8-bit data. Writing data into SPIDR starts or queues transmission, while reading it retrieves the received data. Together, these registers control SPI configuration, communication speed, data transfer, and status monitoring.
 
 
 
