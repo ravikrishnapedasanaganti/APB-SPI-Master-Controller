@@ -13,7 +13,3 @@ The SPI Master controller handles serial communication using four main signals: 
 The design contains five main registers: Control Register 1 (CR1), Control Register 2 (CR2), Baud Rate Register, Status Register, and Data Register. These registers are used to configure the SPI controller, control communication, set the clock division, monitor the communication status, and store transmit or received data.
 
 A baud-rate generation mechanism is used to control the SPI clock frequency. The design also uses transmit and receive data paths to handle serial data transfer. Configuration options such as clock polarity (CPOL), clock phase (CPHA), and data bit order are included in the SPI configuration.
-
-The project is developed using a modular RTL design approach in Verilog HDL. The top-level module, `spi_core`, connects the APB interface and SPI-related modules to form the complete design. A Verilog testbench is used to apply input conditions, perform APB read and write operations, and observe the SPI communication signals during simulation.
-
-The main objective of this project is to understand how a processor-controlled SPI Master IP block is designed, how APB register access works, and how serial communication is handled at the hardware level. The RTL design and simulation waveforms help verify the implemented functionality and understand the interaction between the APB interface and SPI controller.
