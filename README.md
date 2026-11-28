@@ -36,8 +36,6 @@ The master controls the clock and selects the required slave using the SS signal
 
 SPI supports different clock configurations using **Clock Polarity (CPOL)** and **Clock Phase (CPHA)**. These configurations determine the clock's idle state and the edges at which data is sampled and shifted.
 
-### SPI Architecture
-
 ---
 
 ## 3. SPI Register Description
@@ -65,6 +63,44 @@ Together, these registers control SPI configuration, communication speed, data t
 <img width="826" height="742" alt="image" src="https://github.com/user-attachments/assets/d6836ac0-d2fc-4f58-8156-32ce8be0de1b" />
 
 
+## SPI Architecture
+<img width="946" height="452" alt="image" src="https://github.com/user-attachments/assets/d78b5c42-dae8-493a-b33b-79b862a3b54b" />
+
+
+
+**1. SPI Serial Clock Generator**
+
+The SPI Serial Clock Generator generates the serial clock (SCLK) required for SPI communication. It calculates the clock division factor using the prescaler and baud-rate selection bits configured through the APB interface. Based on the selected CPOL and CPHA modes, it generates the appropriate SCLK waveform and timing signals for data transmission and reception. It also provides the timing control signals required by the SPI Shifter.
+
+
+<img width="932" height="686" alt="image" src="https://github.com/user-attachments/assets/8dcb5d3d-6719-4327-948d-8f2ef485a615" />
+
+
+
+
+**2. SPI Shifter**
+
+The SPI Shifter handles serial data transmission and reception. During transmission, it loads parallel data from the transmit data register and shifts it out serially through the MOSI line. During reception, it samples serial data from the MISO line and shifts it into a temporary register. It supports both MSB-first and LSB-first data transmission and uses the timing signals from the Serial Clock Generator to control shifting and sampling operations.
+
+
+<img width="1005" height="690" alt="image" src="https://github.com/user-attachments/assets/5aa800e3-4f33-4f5a-8343-03ef0babcd2d" />
+
+
+
+**3. APB Interface**
+
+The APB Interface connects the SPI Master Controller to the processor through the AMBA APB bus. It handles APB read and write transactions using the IDLE, SETUP, and ENABLE states. It contains the SPI control, configuration, baud-rate, status, and data registers. These registers allow the processor to configure SPI operating modes, enable the SPI system, select the baud rate, transmit data, and read received data and status flags. It also generates the internal control signals required by the other SPI blocks.
+
+<img width="971" height="637" alt="image" src="https://github.com/user-attachments/assets/8fcbceff-dc7c-4f06-ac9f-1a93732419b5" />
+
+
+
+**4. SPI Slave Select**
+
+The SPI Slave Select block controls the Slave Select (SS) signal during SPI communication. It activates the selected slave by driving SS low when a data transfer is initiated. It uses the baud-rate divisor and an internal counter to control the slave-select timing during the transfer. It also generates the transfer-in-progress indication and coordinates the receive-data completion signal with the SPI controller.
+
+
+<img width="987" height="527" alt="image" src="https://github.com/user-attachments/assets/fe0a31be-1445-41fa-91cc-96cf06b88380" />
 
 
         
